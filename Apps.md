@@ -32,6 +32,44 @@
 
 `apps -file`
 
+## Export Apps List
+
+### Export to file
+
+`apps -export`
+
+Exports a list of all installed applications to a text file.
+
+**Description:**
+- Creates a text file named `exported_apps.txt` in the app's storage directory
+- Lists ALL installed applications on your device (both visible and hidden)
+- Each line contains one app name
+- Useful for backing up your app list or reviewing all installed apps
+- File location: `/storage/emulated/0/Android/data/ohi.andre.consolelauncher/files/exported_apps.txt`
+
+**Example Output File:**
+```
+Calendar
+Camera
+Chrome
+Clock
+Contacts
+Gmail
+...
+```
+
+### View exported list
+
+`apps -viewexport`
+
+Views the contents of the previously exported apps list.
+
+**Description:**
+- Displays the contents of `exported_apps.txt` in the console
+- Must run `apps -export` first to create the file
+- If file doesn't exist, shows error message with instructions
+- Useful for quickly viewing your exported app list without leaving the launcher
+
 ## Set default-apps
 
 `apps -default_app [index] [appName]`
@@ -62,6 +100,30 @@ This created an empty group with the given name (spaces are not allowed).
 ## Add an app
 
 `apps -addtogp [groupName] [appName]`
+
+Adds an application to a group using its package name or app label.
+
+**Parameters:**
+- `groupName`: Name of the existing group to add the app to
+- `appName`: Package name (e.g., `com.android.chrome`) or app label (case-insensitive search)
+
+**Description:**
+- Adds an app to a group without needing to manually edit XML files
+- Searches through ALL installed apps (visible and hidden)
+- Case-insensitive search when using app labels
+- Group must already exist (create groups using `apps -mkgp` first)
+
+**Examples:**
+```
+apps -addtogp Games com.supercell.clashroyale
+apps -addtogp Social com.whatsapp
+apps -addtogp Browsers org.mozilla.firefox
+```
+
+**Requirements:**
+- Android 11+ requires package visibility permissions (added in v6.16)
+- App must be installed on the device
+- Group must exist before adding apps to it
 
 ## Remove an app
 
