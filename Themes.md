@@ -1,37 +1,43 @@
----------**WARNING**---------<br>
-Themes are disabled at the moment. I'm working with a web developer to bring back the feature. Sorry for the problem.<br>
------------------------------<br><br>
+Themes have been introduced in the version 6.3d (beta).
 
-Themes have been introduced in the version 6.3d (beta). You can change the appearance of your launcher with a simple and short command, using themes provided by t-ui users.
+As of **v6.18 (ms4ndst fork)**, themes are available in two ways:
 
-## Apply
+1) **Local palette (offline)**
+- `theme -view` lists built-in themes **alphabetically** and **numbered** (1-based).
+- `theme -apply <number>` applies the selected theme from that list and **reloads** the UI.
+- `theme -viewe` is kept as an alias for `theme -view`.
 
-`theme -apply [themeName]`
+2) **Online themes (legacy)**
+- `theme -apply <string>` still supports the legacy online theme id/name behavior (requires internet).
+  - It fetches from `https://tui.tarunshankerpandey.com/` (theme database).
 
-This command is **case sensitive**. It usually takes 2/3 seconds to execute, you will receive a positive message if the operation went good or a negative one if something went bad.
+## Commands
 
-## View existing themes
-
+### View local themes
 `theme -view`
 
-This command will open the webpage where you can browse all existing themes (https://tui.tarunshankerpandey.com).
+### Apply a local theme
+`theme -apply <number>`
 
-![](http://i65.tinypic.com/2a5ni40.jpg)
+Example:
+`theme -apply 3`
 
-## Create a theme
+### Apply a legacy online theme
+`theme -apply <themeIdOrName>`
 
+### Reset/revert
+- `theme -standard` → reset to the standard theme
+- `theme -old` → revert to the previously active theme/suggestions
+
+### Create a theme (web)
 `theme -create`
 
-This command will open the webpage where you can create a custom theme.
+This opens the theme creator webpage:
+- `https://tui.tarunshankerpandey.com/create.php`
 
-![](http://i63.tinypic.com/2en6g4j.jpg)
+### Tutorial
+`theme -tutorial`
 
-When you're done, you can:
-- publish the theme: this will make your theme public, other users will be able to see it and download. You need to insert your name (or a nickname) and the theme name
-- download it for yourself: click on the command below (`theme -apply ....`), it will copy that text to your clipboard. Then you will only need to paste it to t-ui to have your theme applied
-
-![](http://i68.tinypic.com/2wmicf5.jpg)
-
-## Credits
-
-The theme website and the Firebase database is managed by Alexander King, who worked for weeks to make this feature available.
+## Notes
+- Local palette selection is **1-based** and follows the ordering shown by `theme -view`.
+- Online themes are still supported, but local themes are the recommended default for fast/offline use.

@@ -130,6 +130,11 @@ You can get the **percentage** appending the "percentage" (*%*) mark:
 - `Available RAM: %avtb TB of %tottb TB (%av%%)` -> `Available RAM 0.05 TB of 0.1 TB (50%)`
 - `%avgb GB / %totmb MB`-> `0.7 GB / 1024 MB`
 
+### Note (v6.18 ms4ndst fork)
+The RAM label may show additional system info lines under the formatted RAM text:
+- `Android: <release> (API <sdk>)`
+- `Build: <Build.DISPLAY>`
+
 ## Storage
 
 ### How to
